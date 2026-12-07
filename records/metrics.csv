@@ -1,0 +1,5 @@
+dataset,method,cells,value_calls,derivative_calls,total_calls,target_width,minimum_cell_radius
+first,midpoint,74,147,147,294,1/2048,2165/4194304
+first,chord,69,70,0,70,1/2048,201/262144
+lehmer,midpoint,2,3,3,6,1/1024,7125/4194304
+lehmer,chord,2,3,0,3,1/1024,28273/8388608

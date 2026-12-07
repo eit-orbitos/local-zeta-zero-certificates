@@ -1,0 +1,19 @@
+{
+  "precursor_archive": "Zeta_T6_T7_Reviewer_Package.zip",
+  "archive_sha256": "ef7c7acb06c6ea9ab86d137895fc26bbd9c2dc3fe62f514f7ce670066c809bfc",
+  "manifest_files_verified": 27,
+  "replayed_byte_identical": {
+    "certificate.json": "82f9074f651412ae01a6eb96093c576fad7bb66f86f3187cfa79d734ca9ff08d",
+    "lehmer_certificate.json": "bb5a124a736c217a3db3dc207b89eeb606d30f3521401185706821d9ea70f8af",
+    "predictions.json": "b51e6ce2833afc7681bab07a46ba2b0016730fbae07e15441f6fdf774ec97929",
+    "separate_checks.json": "810265de7e88e5e22758057a397fd49b32c28094c7e8444a433a202faa58f874",
+    "lehmer_crosscheck.json": "4552713a9362bb2c34818e7e08c2b7ab17f384ec9d2396be88f55eee9dd05d7b"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "architecture": "x86_64",
+    "python-flint": "0.9.0",
+    "mpfi": "1.5.4",
+    "mpfr": "4.2.2"
+  }
+}

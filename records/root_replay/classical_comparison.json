@@ -1,0 +1,194 @@
+[
+  {
+    "method": "contour",
+    "counts": [
+      1,
+      0,
+      1
+    ],
+    "details": [
+      {
+        "count": 1,
+        "segment_images": 190,
+        "vertices": 97,
+        "accepted": 97
+      },
+      {
+        "count": 0,
+        "segment_images": 646,
+        "vertices": 325,
+        "accepted": 325
+      },
+      {
+        "count": 1,
+        "segment_images": 154,
+        "vertices": 79,
+        "accepted": 79
+      }
+    ],
+    "root_brackets": [
+      [
+        "80125525/5668704",
+        "721130237/51018336"
+      ],
+      [
+        "847414525/40310784",
+        "282471679/13436928"
+      ]
+    ],
+    "cpu_seconds": 0.27705558900000005
+  },
+  {
+    "method": "strip_count",
+    "counts": [
+      1,
+      0,
+      1
+    ],
+    "details": [
+      0,
+      1,
+      1,
+      2
+    ],
+    "root_brackets": [
+      [
+        "80125525/5668704",
+        "721130237/51018336"
+      ],
+      [
+        "847414525/40310784",
+        "282471679/13436928"
+      ]
+    ],
+    "cpu_seconds": 0.006760435000000009
+  },
+  {
+    "method": "strip_count",
+    "counts": [
+      1,
+      0,
+      1
+    ],
+    "details": [
+      0,
+      1,
+      1,
+      2
+    ],
+    "root_brackets": [
+      [
+        "80125525/5668704",
+        "721130237/51018336"
+      ],
+      [
+        "847414525/40310784",
+        "282471679/13436928"
+      ]
+    ],
+    "cpu_seconds": 0.008332708999999994
+  },
+  {
+    "method": "contour",
+    "counts": [
+      1,
+      0,
+      1
+    ],
+    "details": [
+      {
+        "count": 1,
+        "segment_images": 190,
+        "vertices": 97,
+        "accepted": 97
+      },
+      {
+        "count": 0,
+        "segment_images": 646,
+        "vertices": 325,
+        "accepted": 325
+      },
+      {
+        "count": 1,
+        "segment_images": 154,
+        "vertices": 79,
+        "accepted": 79
+      }
+    ],
+    "root_brackets": [
+      [
+        "80125525/5668704",
+        "721130237/51018336"
+      ],
+      [
+        "847414525/40310784",
+        "282471679/13436928"
+      ]
+    ],
+    "cpu_seconds": 0.26818115800000003
+  },
+  {
+    "method": "contour",
+    "counts": [
+      1,
+      0,
+      1
+    ],
+    "details": [
+      {
+        "count": 1,
+        "segment_images": 190,
+        "vertices": 97,
+        "accepted": 97
+      },
+      {
+        "count": 0,
+        "segment_images": 646,
+        "vertices": 325,
+        "accepted": 325
+      },
+      {
+        "count": 1,
+        "segment_images": 154,
+        "vertices": 79,
+        "accepted": 79
+      }
+    ],
+    "root_brackets": [
+      [
+        "80125525/5668704",
+        "721130237/51018336"
+      ],
+      [
+        "847414525/40310784",
+        "282471679/13436928"
+      ]
+    ],
+    "cpu_seconds": 0.267918059
+  },
+  {
+    "method": "strip_count",
+    "counts": [
+      1,
+      0,
+      1
+    ],
+    "details": [
+      0,
+      1,
+      1,
+      2
+    ],
+    "root_brackets": [
+      [
+        "80125525/5668704",
+        "721130237/51018336"
+      ],
+      [
+        "847414525/40310784",
+        "282471679/13436928"
+      ]
+    ],
+    "cpu_seconds": 0.007065265000000043
+  }
+]

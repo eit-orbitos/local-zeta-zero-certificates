@@ -1,0 +1,16 @@
+{
+  "indexed_checks": [
+    {
+      "index": 6709,
+      "ordinate": "[7005.0628661749205813803437835888416838642283366 +/- 4.87e-44]",
+      "inside_bracket": true
+    },
+    {
+      "index": 6710,
+      "ordinate": "[7005.1005646726467215687204319795171714981628522 +/- 4.44e-44]",
+      "inside_bracket": true
+    }
+  ],
+  "low_height_backend_refuses_7005": true,
+  "shared_library": "Both high-height computations use FLINT"
+}

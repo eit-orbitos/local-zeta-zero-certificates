@@ -1,0 +1,69 @@
+{
+  "positive_probes": [
+    {
+      "t": 15,
+      "side": -1,
+      "observed_signed_real": "0.00071340196017976823702042181"
+    },
+    {
+      "t": 15,
+      "side": 1,
+      "observed_signed_real": "0.00071340196017976823702042181"
+    },
+    {
+      "t": 16,
+      "side": -1,
+      "observed_signed_real": "0.00077143537680762045103776669"
+    },
+    {
+      "t": 16,
+      "side": 1,
+      "observed_signed_real": "0.00077143537680762045103776669"
+    },
+    {
+      "t": 17,
+      "side": -1,
+      "observed_signed_real": "0.00054341482120089140878716784"
+    },
+    {
+      "t": 17,
+      "side": 1,
+      "observed_signed_real": "0.00054341482120089140878716784"
+    },
+    {
+      "t": 18,
+      "side": -1,
+      "observed_signed_real": "0.00029825586033663101352857523"
+    },
+    {
+      "t": 18,
+      "side": 1,
+      "observed_signed_real": "0.00029825586033663101352857523"
+    },
+    {
+      "t": 19,
+      "side": -1,
+      "observed_signed_real": "0.00012757701270162748490332199"
+    },
+    {
+      "t": 19,
+      "side": 1,
+      "observed_signed_real": "0.00012757701270162748490332199"
+    },
+    {
+      "t": 20,
+      "side": -1,
+      "observed_signed_real": "0.00003662870162500995811555483"
+    },
+    {
+      "t": 20,
+      "side": 1,
+      "observed_signed_real": "0.00003662870162500995811555483"
+    }
+  ],
+  "axis_only_false_claim": "REJECTED",
+  "zero_derivative_between_line_zeros": "CONFIRMED",
+  "exact_zero_probe_fallback": "PASS",
+  "strict_budget_equality": "PASS",
+  "scope": "60-digit diagnostic; main certificate uses directed intervals"
+}

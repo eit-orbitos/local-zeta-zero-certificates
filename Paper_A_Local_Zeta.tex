@@ -1,0 +1,211 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=23mm,right=23mm,top=23mm,bottom=23mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,xcolor,url,fancyhdr}
+\ifdefined\pdfmapfile\pdfmapfile{+cm.map}\pdfmapfile{+symbols.map}\fi
+\definecolor{ink}{RGB}{21,67,79}
+\definecolor{note}{RGB}{60,79,88}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\sffamily\color{note}Local certificates for zeta zeros}\fancyhead[R]{\small\sffamily\color{note}Mladenovski and Mladenski}
+\fancyfoot[R]{\small\thepage}\renewcommand{\headrulewidth}{0.3pt}
+\emergencystretch=1.5em\setlength{\headheight}{15pt}\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\raggedbottom
+\newcommand{\head}[1]{\par\medskip{\large\color{ink}\bfseries #1}\par}
+\newcommand{\subh}[1]{\par\smallskip{\bfseries #1}\par}
+\newcommand{\re}{\operatorname{Re}}\newcommand{\im}{\operatorname{Im}}
+\newcommand{\half}{\tfrac12}
+\begin{document}
+\thispagestyle{plain}
+{\small\sffamily\color{ink}Mathematical computation \hfill 7 December 2026}\par
+\vspace{5pt}\hrule\vspace{13pt}
+{\LARGE\bfseries Local certificates for simple zeta zeros and the gaps between them}\par
+\vspace{2pt}{\large Matched interpolation tests and a quadratic Dirichlet example}\par
+\vspace{8pt}
+\textbf{Toni Mladenovski}\textsuperscript{1} and \textbf{Mihail Mladenski}\textsuperscript{2}\\
+{\small \textsuperscript{1}EIT Networks LLC, USA \quad \textsuperscript{2}Independent researcher, USA}
+{\small Corresponding author: Toni Mladenovski, \texttt{info@eitnetworks.org}.\\
+ORCID: \url{https://orcid.org/0009-0009-8343-662X}}\par
+\head{Abstract}
+We construct finite certificates that isolate two simple zeros on the critical line and give an explicit horizontal zero-free half-width between their heights. Each root is isolated using a signed derivative bound on the boundary of a rectangle. Inside the gap, a second-derivative enclosure turns two endpoint values into a sharp lower bound on the axis and hence a transverse margin. We compare midpoint, endpoint-chord and cubic Hermite rules at equal target widths. On the first positive Riemann zeta gap the rules require 294, 70 and 12 scalar evaluations, respectively. On a classical Lehmer pair they require 6, 3 and 4. At half-width 1/2048 the Hermite rule uses fewer scalar evaluations than the chord rule on 829 of the first 1,000 trimmed gap interiors. We also certify two simple zeros of the Dirichlet L-function attached to the odd quadratic character of prime conductor 400031 and a half-width of 1/4096 between them. Rational witnesses, interval parameters and replay programs accompany the construction.
+{\small\textbf{Keywords.} Riemann zeta function, Dirichlet L-functions, interval arithmetic, simple zeros, Hermite interpolation.\\ \textbf{Mathematics Subject Classification (2020).} 11M26, 11M06, 65G30.}\par
+\head{1. Problem and scope}
+Put $s=\half+x+it$ and let
+\[
+ \xi(s)=\tfrac12s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s),\qquad X(t)=\xi(\half+it).
+\]
+The reflection and conjugation identities make $X$ real [1]. In the open critical strip the zeros and multiplicities of $\xi$ are those of $\zeta$. A sign change of $X$ locates a line zero, while a certificate of simplicity also requires control of the derivative. A positive real-part margin across a gap provides explicit lower bounds at nearby complex arguments.
+ 
+For two known pairs, we isolate the roots in separate rectangles and cover the intervening heights by abutting cells. The question is how many scalar values and derivatives each construction requests to certify a specified transverse width. Platt and Trudgian [2] established critical-line location and simplicity up to height $3\cdot10^{12}$, covering both zeta pairs. The local witness can be checked without that global count. The analysis here concerns the local inequalities and their cost. The two zeta inputs were selected using known zeros. For the Dirichlet example an exploratory numerical search supplied trial brackets.
+\newpage
+\head{2. Endpoint isolation and transverse width}
+Let $F$ be holomorphic on a neighbourhood of a closed rectangle $R=[\half-a,\half+a]+i[\ell,r]$ and real on its centre line. Positive rescaling of $F$ preserves every zero and its multiplicity. Write $F=u+iv$ in coordinates $(x,t)$.
+\subh{Proposition 1 (endpoint certificate).}
+Choose $\epsilon\in\{-1,1\}$ and partition the boundary into segments of lengths $h_j$. Suppose $b_j$ is a lower bound for $\epsilon\im F'$ at both ends of segment $j$, and $M_j$ bounds $|F''|$ throughout that segment. If
+\[
+ m=\min_j (b_j-M_jh_j/2)>0
+\]
+and $F(\half+il),F(\half+ir)$ have opposite strict signs, $R$ contains exactly one zero. It is simple and lies on the centre line.
+ 
+\emph{Proof.} Every boundary point is at distance at most $h_j/2$ from one sampled endpoint. Integrating $F''$ bounds the loss there by $M_jh_j/2$. The harmonic minimum principle extends $\epsilon\im F'\ge m$ from the boundary to all of $R$. Since $v(0,t)=0$ and $v_x=\im F'$, horizontal integration gives $|F|\ge m|x|$. On the centre line, $u_t=-v_x$ has one strict sign. The endpoint sign change gives existence and monotonicity gives uniqueness. The derivative floor proves simplicity. $\square$
+ 
+The derivative half-plane condition is a quantitative instance of the Noshiro--Warschawski criterion for univalence on a convex domain [9]. Interval Newton and Krawczyk methods offer alternative local root enclosures [10]. Here we use the signed derivative floor to obtain a direct transverse modulus bound.
+To shorten the height bracket, test both interior trisection points with successively refined enclosures. At most one can be a zero, so one strict sign suffices. Retaining opposite signs reduces height by a factor at most $2/3$. The implementation stops as unresolved if both enclosures are inconclusive at the registered precision. Rolle's theorem forces an axis derivative to vanish between consecutive zeros. A single strict derivative certificate across both endpoints therefore cannot cover the whole open gap.
+\subh{Proposition 2 (transverse margin).}
+For a fixed sign $\sigma$, suppose $Y(t)=\sigma F(\half+it)\ge L>0$ on a height cell and $|F''|\le M$ over the cell and transverse offsets $|x|\le A$. For $0\le w\le A$,
+\[
+ \sigma\re F(\half+x+it)\;\ge\;L-Mw^2/2\qquad(|x|\le w).
+\]
+In particular $Mw^2\le L$ leaves a strictly positive margin of at least $L/2$.
+ 
+\emph{Proof.} The derivative of $t\mapsto F(\half+it)$ is real, so $F'(\half+it)$ is purely imaginary. The horizontal first derivative of $\re F$ vanishes there. Taylor's formula with integral remainder bounds the horizontal loss by $M|x|^2/2$. $\square$
+\subh{Joining the three regions.}
+The two original endpoint rectangles each contain a unique simple line zero. If they both have half-width at least $w$ and the middle cells cover the closed interval between their facing boundaries, the union excludes zeros at every $|x|\le w$ and every height strictly between the two isolated roots. The endpoints themselves are excluded from this last conclusion.
+\newpage
+\head{3. Endpoint data in place of a derivative sample}
+\subh{Lemma 3 (sharp axis floor from two endpoints).}
+Let $Y$ be real and twice differentiable on $[\ell,r]$, with $h=r-\ell>0$, $Y(\ell)\ge p$, $Y(r)\ge q$ and $|Y''|\le M$. Set $K=Mh^2/2$ and $v=(t-\ell)/h$. Then
+\[
+ Y(t)\ge P(v)=(1-v)p+vq-Kv(1-v).
+\]
+For $K>0$, its minimum is $L=P(v_*)$ with
+\[
+ v_*=\max\{0,\min\{1,(K+p-q)/(2K)\}\}.
+\]
+For $K=0$ take $L=\min(p,q)$. The bound is sharp for the stated scalar data.
+ 
+\emph{Proof.} As a function of $t$, $P$ has second derivative $M$. The function $Y-P$ is concave and nonnegative at both ends, hence nonnegative throughout. The quadratic minimum is attained at its vertex clipped to $[0,1]$. The polynomial $Y(t)=P((t-\ell)/h)$ meets both endpoint and curvature constraints with equality, which proves sharpness. This sharpness statement concerns the one-dimensional input class. $\square$
+ 
+Apply Lemma 3 to $Y=\sigma F(\half+it)$ with $|Y''|\le |F''|\le M$. Given target width $w_0$, accept a cell when $L>0$ and $L\ge Mw_0^2$. For $M>0$ report $\min(A,\left\lfloor 2^{24}\sqrt{\frac{L}{M}}\right\rfloor/2^{24})$ only if the rounded value still reaches $w_0$. Both registered targets are on this grid and below their caps. For $M=0$ the Taylor bound permits the whole cap $A$. Otherwise bisect any unresolved cell; reaching the minimum allowed scale returns unresolved. Endpoints are memoized. The implementation uses rational arithmetic on the returned interval endpoints and on all scalar decision rules.
+\subh{Matched comparator and query metric.}
+On the same cell, the comparator uses a midpoint lower enclosure $y_c$ and an upper bound $d_c$ on $|Y'(c)|$ to obtain
+\[
+ L_{\mathrm{mid}}=y_c-d_c h/2-Mh^2/8.
+\]
+It uses the same split, stopping rule, $M$, cap, sign and $w_0$. A distinct query is one evaluation of one scalar (axis value or derivative) at one height. In a complete binary subdivision with $n$ accepted leaves, there are $2n-1$ examined cells. Its midpoints are distinct, giving $2(2n-1)$ midpoint queries. The chord construction evaluates just the $n+1$ distinct endpoints of the terminal mesh, since earlier parent endpoints survive as mesh vertices. The methods can produce different $n$.
+ 
+The comparison excludes curvature and endpoint-root setup, certificate serialization and independent witness replay. The polynomial evaluation or quadrature cost of different scalar queries can vary. The counts alone give no wall-clock or asymptotic speed comparison to indexed zero counting.
+\newpage
+\head{4. Numerical enclosures and root replay}
+\subh{First gap.}
+The completed function has the classical theta-integral representation [6,13]
+\[
+ \xi(\half+w)=\int_0^\infty K(u)\cosh(wu)\,du,\quad
+ K(u)=2e^{u/2}\sum_{n\ge1}(4q_n^2-6q_n)e^{-q_n},\quad q_n=\pi n^2e^{2u}.
+\]
+The factor follows by twice integrating the Mellin form of the theta reflection; the boundary term cancels the constant $1/2$. The three real multipliers for $\re\xi$, $\im\xi'$ and the curvature majorant are $\cosh(xu)\cos(tu)$, $u\cosh(xu)\sin(tu)$ and $u^2\cosh(Au)$ respectively. Since $q_n\ge\pi>3/2$ for $u\ge0$, every summand $2q_n(2q_n-3)e^{-q_n}$ before the positive outer factor is positive. The last integral is $<0.023065$ at $A=1/4$. Its enclosed value lies between 0.02306463092493 and 0.02306463092499. The registered bound $M=3/100$ leaves more than 0.00693536 of slack.
+ 
+For $|t|\le22$, $|x|\le1/4$, retaining $n\le4$ and $0\le u\le2$ has tail below $10^{-14}$. Indeed each weighted term is at most $128e^{2u}\exp(-\pi n^2e^{2u}/2)$, whose integrated bound from $b$ is $128\exp(-\pi n^2 e^{2b}/2)/(\pi n^2)$. Sum at $b=0$ for $n\ge5$ and $b=2$ for $n\le4$. On complex disks of radius $1/8$ centred on $[0,2]$, $\re q_n\ge |q_n|/2$. The four truncated kernel terms are each bounded by $456$ and the multipliers by $48$, giving an integrand bound of $10^{5}$. Cauchy's derivative inequality and degree-15 interpolation on 256 panels of width $H=1/128$ give total absolute error
+\[
+ 10^{-14}+2\cdot10^5(8H)^{16}<2.085\cdot10^{-14}.
+\]
+MPFI handles node integration outward at 160 bits. Rational interpolation weights pass exact monomial checks through degree 15.
+\subh{Lehmer pair.}
+For the close pair studied by Lehmer [8], set $T=7005+21/256$, $s_0=\half+iT$, $H(s)=\tfrac12s(s-1)\pi^{-s/2}\Gamma(s/2)$, and evaluate $G(z)=\xi(s_0+iz)/|H(s_0)|$. For $z=(t-T)-ix$, $G$ is a positive rescaling of the required values. FLINT/Arb [3,4] encloses its coefficients through degree 20 with 160-bit ball arithmetic. On $|z|\le R=1/4$, ball enclosures and the partial-summation bound $|\zeta(s)|\le |s/(s-1)|+|s|/\re s$ give $|G|<B=200000$. For $r=1/32$ and orders $k=0,1,2$, Cauchy's coefficient bound makes the differentiated tail no larger than $2B(21)_k R^{-k}(r/R)^{21-k}$, where $(21)_k$ is the falling factorial. The first tail term has this expression without factor 2; successive terms have ratio below $1/4$. The enclosed polynomial and tail give $|G''|<22.509$, so $M=32$, $A=1/128$ are valid on the working domain.
+\begin{center}\small
+\begin{tabular}{@{}rlll@{}}\toprule
+Zero index & Outward decimal height bracket & Wall segments & Contractions\\\midrule
+1 & $(14.13471668,14.13472672)$ & 4 & 13\\
+2 & $(21.02203035,21.02204306)$ & 6 & 9\\
+6709 & $(7005.06285505,7005.06286969)$ & 4 & 7\\
+6710 & $(7005.10055936,7005.10056588)$ & 4 & 10\\\bottomrule
+\end{tabular}\end{center}
+\newpage
+\head{5. Comparative measurements}
+The inner cut heights are $453/32$ and $21+43/2048$ in the first gap, and $7005.064$ and $7005.099$ for the Lehmer pair. We use $\sigma=-1$ in both cases. The signed boundary floors at the four root boxes exceed $0.000879$, $0.00000307$, $0.3635$ and $0.3379$, respectively, in the normalizations of Section 4.
+\begin{center}\small
+\begin{tabular}{@{}llrrrr@{}}\toprule
+Case & Interior method & Cells & Value calls & Derivative calls & Total\\\midrule
+First gap, $w_0=1/2048$ & Midpoint &74&147&147&294\\
+ & Chord &69&70&0&70\\
+Lehmer, $w_0=1/1024$ & Midpoint &2&3&3&6\\
+ & Chord &2&3&0&3\\\bottomrule
+\end{tabular}\end{center}
+The chord calculation used 76.2\% fewer interior queries on the first gap and 50\% fewer on the Lehmer pair. In the latter example the partition was unchanged, so the saving arose entirely from dispensing with derivatives and reusing endpoint values.
+\begin{center}\includegraphics[width=.96\linewidth]{figures/widths.pdf}\end{center}
+{\small\textbf{Figure 1.} Horizontal half-width valid over each complete interior height cell. Vertical jumps separate certified cells. The dotted lines mark the target half-widths $1/2048$ (first gap) and $1/1024$ (Lehmer pair). The plots use different height ranges and logarithmic vertical scales.}\par
+\begin{center}\includegraphics[width=.96\linewidth]{figures/calls.pdf}\end{center}
+{\small\textbf{Figure 2.} Interior evaluations for midpoint and chord. Section 7 adds the cubic comparator. The two panels have different horizontal scales. The value and derivative components are additive; neither panel includes the fixed root or curvature certificates.}
+\newpage
+\head{6. Verification, context and reproducibility}
+\subh{Positive and adverse controls.}
+The replay regenerated both root-certificate JSON files byte for byte. A fresh oracle evaluated every chord endpoint again; a second data path used the stationary-value formula $p-(q-p-K)^2/(4K)$ for an interior vertex. It rechecked each lower bound, admissible width and exact tiling. For each gap it rejected all four deliberately altered witnesses: dropping the last cell, increasing the first radius to one, inflating a sampled endpoint floor and changing the registered curvature. A polynomial with equal positive endpoint values and an interior zero tests the necessity of the curvature loss ($p=q=1,h=M=2$ yields $L=0$). Two further exact controls cover zero curvature, boundary minima and asymmetric interior attainment.
+ 
+At the first gap a separate interval argument-principle replay around the two endpoint boxes and intervening rectangle returned multiplicities $1,0,1$. Independently implemented strip counts and Hardy sign tests agreed. The three-trial CPU medians were $0.268$ s (contours), $0.00707$ s (default strip count) and $0.00721$ s (explicit Turing isolator [5] plus bracket refinement) on this run. These checks have different outputs and costs from the interior-only query metric. For the Lehmer pair both indexed FLINT zero enclosures fell inside the respective certified brackets. That last check shares FLINT with the Taylor evaluator. Booker [12] develops related counting methods for more general functions.
+\subh{Limits and relation to previous work.}
+These inequalities recover simplicity for the four known zeta zeros and give two local widths. They do not yield a minimum gap, simplicity for all zeros or a predictor of the next height. The quadratic bound specializes the classical linear interpolation remainder [1]; sharpness refers only to the endpoint-and-curvature information specified in Lemma 3. Platt [7] gives a rigorous algorithm for isolating critical-line zeros. Here the additional output is an explicit horizontal half-width between two isolated simple zeros. The reported midpoint-to-chord reduction concerns interior scalar queries in constructing the witness. The cubic comparison in Section 7 changes the ranking on the first gap. Its replay checks endpoints and cell bounds separately; its cost was excluded from that comparison.
+\subh{Statements and Declarations.}
+The accompanying package supplies the source, interval parameters, exact rational witnesses, negative controls, versions, figure generator and checksums. Commands are in \texttt{code/README.md}. The evidence archive records the project input digest and the hashes of the mathematical outputs reproduced in the root replay. No external funding was reported. Toni Mladenovski is affiliated with EIT Networks LLC. AI assistance (OpenAI Codex) was used to draft this manuscript, adapt and run code, and prepare figures. The numerical results report local program executions. Google Gemini supplied private analytical comments on an earlier draft. The authors report the computational checks in the accompanying materials.
+\newpage\head{7. A cubic Hermite comparator at the same targets}
+Let $p,q$ be lower endpoint values for $Y$ and let $d_\ell,d_r$ bound its left slope from below and its right slope from above. The cubic Hermite interpolant, as a function of $v=(t-\ell)/h$, has lower Bernstein controls
+\[
+ (p,\ p+hd_\ell/3,\ q-hd_r/3,\ q).
+\]
+The Hermite value basis functions are nonnegative on $[0,1]$ and the right slope basis is nonpositive. The repeated-node remainder [1] has absolute value bounded by $M_4h^4v^2(1-v)^2/24$ if $|Y^{(4)}|\le M_4$. Elevate the cubic to degree four and subtract $M_4h^4/144$ from the middle Bernstein coefficient. The minimum coefficient is a lower bound. Up to six bisections of this polynomial by de Casteljau tighten its bound using rational arithmetic only. The outer cell subdivision, caching, transverse curvature bound, target and acceptance test agree across methods.
+
+For the first gap $M_4$ is bounded by integrating $u^4K(u)$ with the kernel of Section 4. On the complex quadrature disks $|u|^4\le(2+1/8)^4<48$. On the omitted real tails $u^4\le32u^2\cosh(u/4)$, so the previously bounded tail contributes at most $32\cdot10^{-14}$. The resulting upper bound is below 0.002963. For the Lehmer pair, differentiating the degree-20 Taylor polynomial four times and adding the Cauchy tail of Section 4 gives $M_4<340$ (the successive tail ratio is at most $(22/18)/8$).
+
+\begin{center}\small\begin{tabular}{@{}llrrrr@{}}\toprule
+Gap & Rule & Cells & Values & Slopes & Median wall time (s)\\\midrule
+First & Midpoint &74&147&147&16.781\\
+& Chord &69&70&0&3.651\\
+& Hermite &5&6&6&1.021\\
+Lehmer & Midpoint &2&3&3&0.0254\\
+& Chord &2&3&0&0.0252\\
+& Hermite &1&2&2&0.0253\\\bottomrule
+\end{tabular}\end{center}
+Three timed runs per method rotated the order. Timings cover oracle setup, required curvature enclosures, sampled values and slopes, and all interior decisions. They exclude endpoint root isolation, serialization, and certificate replay. The implementation evaluates value and slope separately. To model free marginal slopes at the same point, assign cost $V+\omega D$. For $\omega=0$ the first-gap costs are $147,70,6$, and the Lehmer costs are $3,3,2$; for $\omega=1$ they are $294,70,12$ and $6,3,4$. These weights do not measure a fused Taylor-jet implementation.
+
+With the target halved and then quartered, first-gap midpoint retained 147 value queries on both runs; chord used 70 and 69; Hermite used six values and six slopes both times. The Lehmer counts stayed fixed. These data favour Hermite on the first gap; the small Lehmer timing differences give no reliable speed ranking. Section 9 tests the same three rules over a larger sample of gap interiors.
+
+\newpage\head{8. A real odd character of prime conductor 400031}
+Let $q=400031$ and $\chi(n)=(n/q)$ be its quadratic character. Trial division confirms primality and $q\equiv3\pmod4$. This character is primitive and odd, with root number $+1$. Normalize its completed function by
+\[
+ F(s)=q^{-1}(q/\pi)^{(s+1)/2}\Gamma((s+1)/2)L(s,\chi).
+\]
+The standard theta transformation for primitive characters (equivalently the completed functional equation [1,11]) gives, with $w=s-1/2$,
+\[
+ F(1/2+w)=\frac4q\int_0^\infty e^{3u/2}\sum_{n\ge1}n\chi(n)
+ e^{-\pi n^2e^{2u}/q}\cosh(wu)\,du .
+\]
+Indeed the Mellin transform of $\sum_{n\ge1}n\chi(n)e^{-\pi n^2y/q}$ is the completion. Splitting at $y=1$, reflecting the lower half by the odd theta law $\Theta(y)=y^{-3/2}\Theta(1/y)$, and setting $y=e^{2u}$ gives the formula. On the centre line $F$ is real, and $F$ and $L(s,\chi)$ have the same zeros and multiplicities on the boxes below.
+
+\subh{Explicit analytic bounds.}
+Put $b=\pi e^{2u}/q$. Since $\int_{n-1}^n 2x e^{-b x^2}\,dx\ge n e^{-bn^2}$, the unsigned sum is at most $1/b$. For $|\Re w|\le A=1/256$ this yields
+\[
+ |F''(s)|\le\frac4\pi\int_0^\infty u^2 e^{-(1/2-A)u}\,du
+ =\frac8{\pi(1/2-A)^3}<22 .
+\]
+For the axis value and its first height derivative, truncate at $u=9$, $n=4000$. For $k=0,1$, the discarded $n>N$ tail is bounded by $(4/\pi)e^{-\pi N^2/q}\int_0^\infty u^k e^{-u/2}du$. For $u>9$ use $\sum n e^{-bn^2}\le 2e^{-b/2}/b$. Together these losses are below $10^{-48}$. Evaluate the truncated integral by integrating the polynomial at 16 equally spaced nodes per panel of length $1/64$. On disks of radius $1/4$ around $[0,9]$, $\Re(e^{2u})>0$, $|u|<10$ and $|\cos(tu)|,|\sin(tu)|\le e^{1/4}$ for the sampled $0\le t\le1$. A common integrand bound is $B=4q^{-1}[N(N+1)/2]e^{111/8}10e^{1/4}$. Cauchy's estimate and the interpolation remainder give total error $9B/16^{16}+10^{-48}<10^{-9}$. Directed ball arithmetic carries all node weights and terms. When fewer terms are used at a node, the code encloses the missing sum by $e^{-b n_{\rm stop}^2}/b$.
+
+\subh{Certified local result.}
+In each rectangle of half-width $1/4096$ with height brackets $(0.5325,0.5327)$ and $(0.9728,0.9730)$, the endpoint values have opposite signs. For midpoint height $t_c$ of each bracket $[\ell,r]$, the certified magnitude of the axis slope, less $22((r-\ell)/2+1/4096)$, is positive. Integrating $F''$ along the segment from $1/2+it_c$ extends the signed derivative bound across the rectangle. Proposition 1's monotonicity and transverse argument therefore give exactly one simple zero per box. Eight abutting chord cells have axis floor exceeding $3.4188\cdot10^{-5}$ and certify the same half-width between the two zeros. A separate FLINT Dirichlet-$L$ evaluation checks the root endpoints and all intermediate cell endpoint inequalities. Both calculation paths use Arb arithmetic. This is a local statement with no global zero index.
+
+The conductor exceeds the $400000$ ceiling in Platt's all-character computation [11]. The preprint by Platt and Trudgian (2026, \url{https://arxiv.org/abs/2610.29018}) verifies even real characters to height 32 through conductor $10^9$. Its odd-character result concerns the real segment. These scope comparisons do not establish priority for the individual zeros or their ordinates.
+
+\newpage\head{9. Matched comparison on 1,000 indexed gap interiors}
+FLINT supplied enclosures for the first 1,001 positive zeta zero heights. Round their midpoints to dyadics on the $2^{-28}$ grid. In each adjacent pair discard $1/64$ of the rounded gap at each end and check the resulting rational interval lies strictly between the enclosed zeros. Thus the experiment covers the middle $31/32$ of each rounded gap. Root isolation and the omitted ends are outside this benchmark.
+
+At each interval centre $T$, use the positively normalized Taylor model of Section 4 with degree $D=56$, at 128 bits. For half-length $h$ and maximum target $A$, set $r=h+A$ and $R=4r$. To bound the outer disk, cover its right half by rectangles of side at most one in the enclosing half-square; reflection supplies the left half. Evaluate the normalized prefactor and the partial-summation zeta bound of Section 4 on each rectangle. For the resulting bound $B$, the differentiated tail of order $k\in\{0,1,2,4\}$ on the inner disk is bounded by
+\[
+ 2B(D+1)_k R^{-k} 4^{-(D+1-k)} .
+\]
+Here $(j)_k$ is the falling factorial. The ratio of successive tail majorants is at most $(D+2)/(4(D+2-k))<1/2$. Polynomial and tail bounds give a common $M_2$ on the disk, and $M_4$ for Hermite. Orient the axis function by its enclosed centre sign. All three methods use the same subdivision, local oracle and acceptance threshold $L\ge M_2w^2$. The implementation marks an unfinished interval unresolved at depth 20 or upon reaching its cell limit. Counts represent distinct scalar values and slopes requested by each method. Oracle construction is shared and excluded from these counts.
+
+For $A=1/1024$ and $w=1/2048$, all 1,000 interiors certified. Midpoint used 28,896 scalar calls, chord 6,559 and Hermite 5,256. In the paired comparisons Hermite used fewer calls than chord on 829 intervals, the two tied on 138, and chord used fewer on 33. Rebuilding the models for the wider cap $A=1/32$ changes their curvature bounds. All three rules then certified 1,000 intervals at $w=1/256$, 982 at $1/64$ and 565 at $1/32$. An unresolved interval records a limit of this test. It gives no evidence of an off-line zero.
+
+\begin{center}\includegraphics[width=.90\linewidth]{figures/width_sweep.pdf}\end{center}
+{\small\textbf{Figure 3.} Wider-cap experiment. Above, the number certified by all three rules at each width. Below, mean scalar calls on the same 565 intervals certified at every width. The accompanying CSV files preserve the outcomes and counts for every method, including unfinished cases.}
+
+\newpage\head{References}
+{\small
+[1] NIST Digital Library of Mathematical Functions, sections 3.3(i), 25.4, 25.5, 25.15, \url{https://dlmf.nist.gov/3.3}, \url{https://dlmf.nist.gov/25.4}, \url{https://dlmf.nist.gov/25.5} and \url{https://dlmf.nist.gov/25.15} (accessed 7 December 2026).\par
+[2] D. Platt and T. Trudgian, The Riemann hypothesis is true up to $3\cdot10^{12}$, \emph{Bull. London Math. Soc.} 53 (2021), 792--797. \url{https://doi.org/10.1112/blms.12460}.\par
+[3] F. Johansson, Arb: efficient arbitrary-precision midpoint-radius interval arithmetic, \emph{IEEE Trans. Comput.} 66 (2017), 1281--1292. \url{https://doi.org/10.1109/TC.2017.2690633}.\par
+[4] FLINT contributors, Zeros of the Riemann zeta function, numerical algorithms. \url{https://flintlib.org/doc/algorithms/special-functions/zeta-zeros.html}.\par
+[5] A. M. Turing, Some calculations of the Riemann zeta-function, \emph{Proc. London Math. Soc.} (3) 3 (1953), 99--117. \url{https://doi.org/10.1112/plms/s3-3.1.99}.\par
+[6] D. Romik, Orthogonal polynomial expansions for the Riemann xi function in the Hermite, Meixner--Pollaczek, and continuous Hahn bases, \emph{Acta Arith.} 200 (2021), 259--329. \url{https://doi.org/10.4064/aa200515-10-3}.\par
+[7] D. J. Platt, Isolating some non-trivial zeros of zeta, \emph{Math. Comp.} 86 (2017), 2449--2467. \url{https://doi.org/10.1090/mcom/3198}.\par
+[8] D. H. Lehmer, On the roots of the Riemann zeta-function, \emph{Acta Math.} 95 (1956), 291--298. \url{https://doi.org/10.1007/BF02401102}.\par
+[9] M. N. Pascu and N. R. Pascu, Neighbourhoods of univalent functions, \emph{Bull. Aust. Math. Soc.} 83 (2011), 210--219. \url{https://doi.org/10.1017/S0004972710000468}.\par
+[10] R. Krawczyk, Newton-Algorithmen zur Bestimmung von Nullstellen mit Fehlerschranken, \emph{Computing} 4 (1969). \url{https://doi.org/10.1007/BF02234767}.\par
+[11] D. J. Platt, Numerical computations concerning the GRH, \emph{Math. Comp.} 85 (2016), 3009--3027. \url{https://doi.org/10.1090/mcom/3077}. See also his 2011 Bristol PhD thesis, \emph{Computing degree 1 L-functions rigorously}.\par
+[12] A. R. Booker, Artin's conjecture, Turing's method, and the Riemann hypothesis, \emph{Experiment. Math.} 15 (2006), 385--407. \url{https://doi.org/10.1080/10586458.2006.10128976}.\par
+[13] G. P\'olya, Bemerkung \"uber die Integraldarstellung der Riemannschen $\xi$-Funktion, \emph{Acta Math.} 48 (1926), 305--317. \url{https://doi.org/10.1007/BF02565336}.\par}
+\end{document}

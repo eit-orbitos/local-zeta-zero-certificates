@@ -1,0 +1,15 @@
+{
+  "equal_endpoints_interior_zero": "PASS",
+  "zero_curvature_and_both_endpoint_minima": "PASS",
+  "asymmetric_interior_attainment": "PASS",
+  "first_fresh_endpoint_replay": "PASS",
+  "first_incomplete": "REJECTED_AS_REQUIRED",
+  "first_width": "REJECTED_AS_REQUIRED",
+  "first_forged_sample": "REJECTED_AS_REQUIRED",
+  "first_curvature": "REJECTED_AS_REQUIRED",
+  "lehmer_fresh_endpoint_replay": "PASS",
+  "lehmer_incomplete": "REJECTED_AS_REQUIRED",
+  "lehmer_width": "REJECTED_AS_REQUIRED",
+  "lehmer_forged_sample": "REJECTED_AS_REQUIRED",
+  "lehmer_curvature": "REJECTED_AS_REQUIRED"
+}

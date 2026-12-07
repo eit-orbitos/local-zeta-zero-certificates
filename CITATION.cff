@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: Please cite the accompanying preprint when using this software and its reproducibility
+  materials.
+type: software
+title: Local certificates for simple zeta zeros and the gaps between them — reproducibility
+  materials
+authors: &id001
+- given-names: Toni
+  family-names: Mladenovski
+  orcid: https://orcid.org/0009-0009-8343-662X
+- given-names: Mihail
+  family-names: Mladenski
+preferred-citation:
+  type: unpublished
+  authors: *id001
+  title: Local certificates for simple zeta zeros and the gaps between them
+  year: 2026
